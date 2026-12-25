@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>HexDrop — Arena Survival</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ===================== Landing overlay ===================== -->
+  <div id="landing" class="overlay">
+    <div class="panel">
+      <h1 class="logo">HEX<span>DROP</span></h1>
+      <p class="tag">Last one on the floor wins. Don't fall in.</p>
+
+      <label for="nick">Nickname</label>
+      <input id="nick" maxlength="14" placeholder="Player" autocomplete="off" />
+
+      <label>Avatar color</label>
+      <div id="colors" class="colors"></div>
+
+      <div class="row">
+        <input id="roomInput" maxlength="4" placeholder="CODE" autocomplete="off" spellcheck="false" />
+        <button id="joinBtn" class="btn">Join</button>
+      </div>
+
+      <button id="quickBtn" class="btn primary">⚡ Quick Play</button>
+      <p class="hint">Move: <b>WASD</b> / <b>Arrows</b> &nbsp;·&nbsp; Dash: <b>Space</b> &nbsp;·&nbsp; Splash: <b>E</b><br />Collect glowing orbs for overdrive or a tile-splash charge.</p>
+    </div>
+  </div>
+
+  <!-- ===================== In-game HUD ===================== -->
+  <div id="hud" class="hidden">
+    <div id="roomBadge" class="badge">
+      <span id="roomCode">----</span>
+      <button id="copyBtn" title="Copy invite link">⧉ Copy</button>
+    </div>
+
+    <div id="leaderboard" class="board"></div>
+
+    <div id="status" class="status"></div>
+
+    <button id="startBtn" class="btn startbtn hidden">▶ Start Round</button>
+    <button id="muteBtn" class="mute" title="Mute / unmute">🔊</button>
+
+    <!-- mobile controls -->
+    <div id="joystick" class="joy hidden"><div id="stick" class="stick"></div></div>
+    <button id="dashBtn" class="dashbtn hidden">DASH</button>
+    <button id="splashBtn" class="splashbtn hidden">SPLASH</button>
+    <div id="dashMeter" class="dashmeter"><div id="dashFill"></div><span id="dashLabel">DASH</span></div>
+    <div id="splashMeter" class="splashmeter">E&nbsp; · &nbsp;SPLASH TILE</div>
+  </div>
+
+  <!-- ===================== Round banner ===================== -->
+  <div id="banner" class="banner hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
